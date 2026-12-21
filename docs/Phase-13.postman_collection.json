@@ -1,0 +1,684 @@
+{
+  "info": {
+    "name": "Hemera Nox · Phase 13 manual examples",
+    "description": "Local simulation only. Use a disposable seeded store and fictional accounts. Send individual requests manually. Do not run this collection as a batch. Each write can change local records. Sign in via Better Auth in Postman using the indicated role and a fresh cookie jar when switching accounts. Keep credentials, responses and files private. Set the blank variables in a private environment using IDs from your local data. Before each POST, PUT, PATCH or DELETE, review the target and body, enable X-HN-Request in Headers, click Send once and uncheck it again without saving. Use a distinct UUID for each checkout or return submission. Retry an uncertain submission with its original body and key. For return actions, set caseId to the case ID and revision to the latest numeric revision after each response.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "quote",
+      "value": ""
+    },
+    {
+      "key": "codKey",
+      "value": ""
+    },
+    {
+      "key": "gcashKey",
+      "value": ""
+    },
+    {
+      "key": "slug",
+      "value": ""
+    },
+    {
+      "key": "variantId",
+      "value": ""
+    },
+    {
+      "key": "reviewId",
+      "value": ""
+    },
+    {
+      "key": "mediaId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "returnKey",
+      "value": ""
+    },
+    {
+      "key": "caseId",
+      "value": ""
+    },
+    {
+      "key": "revision",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Checkout · Choose one method per cart",
+      "item": [
+        {
+          "name": "Buyer · Quote the current cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/checkout/quote",
+            "description": "Start with a nonempty customer cart. Copy the entire data object into quote as raw JSON. Fetch a new quote for each new cart.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buyer · Cash on delivery",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{codKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/checkout",
+            "description": "Set codKey to a fresh UUID. Review the current quote and the simulated amount for Hemera Nox. Expect CONFIRMED and UNPAID until delivery. Acceptance clears the cart and deducts stock.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": {\n    \"recipient\": \"Demo Shopper\",\n    \"mobile\": \"+639000000000\",\n    \"street\": \"12 Sample Street\",\n    \"barangay\": \"Sample Barangay\",\n    \"city\": \"Quezon City\",\n    \"province\": \"Metro Manila\",\n    \"postalCode\": \"1100\",\n    \"country\": \"PH\"\n  },\n  \"expected\": {{quote}},\n  \"simulation\": \"APPROVE\",\n  \"method\": \"COD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buyer · GCash approval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{gcashKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/checkout",
+            "description": "Set gcashKey to a fresh UUID. Review the current quote and the simulated amount for Hemera Nox. Expect CONFIRMED and PAID. No wallet details are needed. Acceptance clears the cart and deducts stock.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": {\n    \"recipient\": \"Demo Shopper\",\n    \"mobile\": \"+639000000000\",\n    \"street\": \"12 Sample Street\",\n    \"barangay\": \"Sample Barangay\",\n    \"city\": \"Quezon City\",\n    \"province\": \"Metro Manila\",\n    \"postalCode\": \"1100\",\n    \"country\": \"PH\"\n  },\n  \"expected\": {{quote}},\n  \"simulation\": \"APPROVE\",\n  \"method\": \"GCASH\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ratings and helpful votes",
+      "item": [
+        {
+          "name": "Buyer · Submit five stars without a comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fragrances/{{slug}}/reviews",
+            "description": "Use the published fragrance slug and variantId from a delivered purchase. Expect PENDING. A customer can rate each fragrance once.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"variantId\": \"{{variantId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Other buyer · Mark a review helpful",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/reviews/{{reviewId}}/helpful",
+            "description": "Set reviewId to another buyer’s approved review ID. This bodyless request returns the updated helpfulCount."
+          }
+        },
+        {
+          "name": "Other buyer · Remove the vote",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/reviews/{{reviewId}}/helpful",
+            "description": "Use the same voter and reviewId. Expect the updated helpfulCount."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Private return evidence",
+      "item": [
+        {
+          "name": "Buyer · Stage a JPEG",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "image/jpeg"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media?purpose=RETURN",
+            "description": "Choose a synthetic JPEG in Body → binary, at most 5 MiB and 16 megapixels. Copy data.id to mediaId. For review media use purpose=REVIEW in a separate upload.",
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": null
+              }
+            }
+          }
+        },
+        {
+          "name": "Buyer · Read the photo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/jpeg"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/{{mediaId}}",
+            "description": "Read the JPEG as its owner. After attachment, authorized case staff can also view it. Return evidence stays private."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Returns · One damaged bottle",
+      "item": [
+        {
+          "name": "Buyer · Read my cases",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}/returns",
+            "description": "Use the orderId from your receipt. Each case has its own id and revision."
+          }
+        },
+        {
+          "name": "Buyer · Request one unit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{returnKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}/returns",
+            "description": "Use an unclaimed variantId on this receipt within 168 hours of delivery. Set returnKey to a fresh UUID. Remove mediaIds if skipping the photo. Copy data.id to caseId and data.revision to revision.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lines\": [\n    {\n      \"variantId\": \"{{variantId}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"reason\": \"Damaged bottle\",\n  \"explanation\": \"The bottle arrived with a cracked cap.\",\n  \"mediaIds\": [\n    \"{{mediaId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operations or Super · Check the case",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/orders/{{orderId}}/returns",
+            "description": "Find the matching caseId under this orderId. Refresh revision before taking action."
+          }
+        },
+        {
+          "name": "Operations · Approve the request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{caseId}}/actions",
+            "description": "Approve a SUBMITTED case. Use the rejection example instead to rehearse an appeal.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"APPROVE\",\n  \"expectedRevision\": {{revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buyer · Record shipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/returns/{{caseId}}/actions",
+            "description": "Ship only after approval. Use a fictional tracking reference.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"SHIP\",\n  \"expectedRevision\": {{revision}},\n  \"trackingRef\": \"DEMO-RETURN-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operations or Super · Receive the parcel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{caseId}}/actions",
+            "description": "Confirm receipt of a SHIPPED return before inspection.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"RECEIVE\",\n  \"expectedRevision\": {{revision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operations or Super · Inspect one damaged unit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{caseId}}/actions",
+            "description": "Use the approved variantId. This records damage and leaves stock unchanged. Only Operations may record missing units and must give a reason.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"INSPECT\",\n  \"expectedRevision\": {{revision}},\n  \"lines\": [\n    {\n      \"variantId\": \"{{variantId}}\",\n      \"resellable\": 0,\n      \"damaged\": 1,\n      \"missing\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operations or Super · Refund authorized units",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{caseId}}/actions",
+            "description": "Confirm the inspected units before sending. The server calculates the simulated refund and records the amount in the case timeline.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"REFUND\",\n  \"expectedRevision\": {{revision}},\n  \"reason\": \"Confirmed damage on inspection.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alternative decision · Rejection and appeal",
+      "item": [
+        {
+          "name": "Operations · Reject a submitted case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{caseId}}/actions",
+            "description": "Choose this decision instead of approval for a SUBMITTED case.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"REJECT\",\n  \"expectedRevision\": {{revision}},\n  \"reason\": \"The initial evidence did not establish damage.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buyer · Appeal the rejection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/returns/{{caseId}}/actions",
+            "description": "Check canAppeal and send before appealBy. Refresh revision after the decision.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"APPEAL\",\n  \"expectedRevision\": {{revision}},\n  \"reason\": \"Please review the crack visible on the cap.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Independent Super · Overturn the rejection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{caseId}}/actions",
+            "description": "Check canResolve. A different administrator must decide the appeal. Resume with the buyer shipment after approval.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"OVERTURN\",\n  \"expectedRevision\": {{revision}},\n  \"reason\": \"The damage is visible in the supplied photo.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff and activity",
+      "item": [
+        {
+          "name": "Super · List staff profiles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/staff",
+            "description": "Check the current profile and status before selecting any staff account."
+          }
+        },
+        {
+          "name": "Super · Restore a suspended Catalog account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "X-HN-Request",
+                "value": "1",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/staff/{{adminId}}",
+            "description": "This restores access. Use only a disposable suspended CATALOG account and copy its staff id into adminId. Skip if no matching account exists.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedProfile\": \"CATALOG\",\n  \"expectedStatus\": \"SUSPENDED\",\n  \"profile\": \"CATALOG\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin · Read refund activity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/admin/activity?category=REFUND&page=1&pageSize=20",
+            "description": "Super sees all matching events. Other administrators see their own."
+          }
+        },
+        {
+          "name": "Admin · Export refund activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/csv"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/activity/export?category=REFUND",
+            "description": "Download all visible matching events as UTF-8 CSV. Keep the export private."
+          }
+        }
+      ]
+    }
+  ]
+}

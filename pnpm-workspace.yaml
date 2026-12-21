@@ -1,0 +1,9 @@
+strictPeerDependencies: true
+overrides:
+  # Drizzle Kit's legacy loader otherwise brings in GHSA-67mh-4wv8-2f99.
+  "@esbuild-kit/core-utils@3.3.2>esbuild": "0.25.12"
+allowBuilds:
+  esbuild: true
+  sharp: true
+  # Scalar uses Vue 3, already the default adapter in vue-demi.
+  vue-demi: false

@@ -1,0 +1,80 @@
+.finder {
+  max-width: 73rem;
+  margin-inline: auto;
+}
+.finder form {
+  max-width: 38rem;
+  margin: 2rem auto 0;
+}
+.finder h1 {
+  text-align: center;
+}
+.finder h2:focus {
+  outline: none;
+}
+.finder fieldset {
+  margin-top: 1.25rem;
+  border-bottom: var(--line);
+}
+.finder fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  color: var(--color-ivory);
+  font-size: 1rem;
+  cursor: pointer;
+  border-top: var(--line);
+}
+.finder fieldset label:hover,
+.finder fieldset label:has(:checked) {
+  background: #dcc8a810;
+  color: var(--color-sand);
+}
+.finder fieldset input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-sand);
+}
+.finder-track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: var(--color-sand);
+  font-size: 0.86rem;
+}
+.finder progress {
+  appearance: none;
+  border: 0;
+  background: #dcc8a83d;
+  height: 3px;
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--color-sand);
+}
+.finder progress::-webkit-progress-bar {
+  background: transparent;
+}
+.finder progress::-webkit-progress-value {
+  background: var(--color-sand);
+}
+.finder progress::-moz-progress-bar {
+  background: var(--color-sand);
+}
+.finder .actions {
+  justify-content: space-between;
+}
+.matches {
+  margin-top: 3rem;
+}
+.matches .actions {
+  justify-content: flex-start;
+  margin-block: 1rem 2rem;
+}
+.reason {
+  margin: 0.7rem 0 1rem;
+  color: var(--color-sand);
+}
+.reason::first-letter {
+  text-transform: uppercase;
+}

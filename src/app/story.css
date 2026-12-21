@@ -1,0 +1,643 @@
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.panorama:not([data-mode="reduced"])) {
+    scroll-behavior: smooth;
+  }
+}
+body:has(.journey) {
+  --scene-height: 100svh;
+  --sky: color-mix(
+    in srgb,
+    var(--color-ink) var(--twilight, 0%),
+    var(--color-ivory)
+  );
+  --surface: color-mix(in srgb, var(--paper) 55%, var(--sky));
+  --gutter: clamp(1.25rem, 6vw, 8rem);
+  padding: 0;
+  background: var(--paper);
+}
+body:has(.journey),
+#hemera {
+  --foreground: var(--color-ink);
+  --accent: #77441e;
+  --paper: var(--color-ivory);
+  color: var(--foreground);
+}
+body:has(.panorama[data-night]),
+#eternal {
+  --foreground: var(--color-ivory);
+  --accent: var(--color-sand);
+  --paper: var(--color-ink);
+  color: var(--foreground);
+}
+body:has(.journey) > header {
+  position: fixed;
+  inset: 0 var(--gutter) auto;
+  z-index: 4;
+  width: auto;
+  max-width: none;
+  min-height: clamp(3rem, calc(0.11 * var(--scene-height)), 6.5rem);
+  border-color: color-mix(in srgb, currentColor 23%, transparent);
+}
+body:has(.journey) > header::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--gutter)) -1rem;
+  z-index: -1;
+  background: linear-gradient(var(--surface) calc(100% - 1rem), transparent);
+  pointer-events: none;
+}
+body:has(.journey) a {
+  scroll-margin-block: 8rem;
+}
+body:has(.journey) .brand svg {
+  color: var(--accent);
+}
+body:has(.journey) .brand svg circle:last-of-type {
+  fill: var(--surface);
+}
+body:has(.journey) :is(a, button) {
+  transition: none;
+}
+body:has(.journey) :focus-visible {
+  outline-color: currentColor;
+}
+body:has(.journey) .primary:focus-visible {
+  outline-color: var(--foreground);
+}
+body:has(.journey) > a:focus {
+  position: fixed;
+  z-index: 10;
+  top: 1rem;
+  left: 1rem;
+  background: var(--paper);
+  padding: 1rem;
+}
+body:has(.journey) :is(a, button):hover {
+  color: var(--accent);
+}
+body:has(.journey) footer {
+  width: auto;
+  margin-inline: var(--gutter);
+  color: inherit;
+}
+main:has(.journey) {
+  width: 100%;
+  display: block;
+  padding: 0;
+}
+main:has(.journey) > .poster {
+  display: none;
+}
+.story-skip {
+  position: absolute;
+  top: 0;
+  left: -100vw;
+}
+.story-skip:focus {
+  position: fixed;
+  top: 7rem;
+  left: var(--gutter);
+  z-index: 10;
+  background: var(--paper);
+  padding: 0.75rem;
+}
+.journey {
+  container-type: inline-size;
+  --axis: 71.6%;
+  isolation: isolate;
+}
+.panorama {
+  height: var(--scene-height);
+  position: sticky;
+  top: 0;
+  margin-bottom: calc(-1 * var(--scene-height));
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  --night: 0;
+  --time: 0;
+}
+.sky,
+.sky::after,
+.sky::before {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.sky {
+  background-color: #f6ecda;
+  background-image: url(/art/dawn.webp);
+}
+.sky::before {
+  content: "";
+  background-image: url(/art/midnight.webp);
+  opacity: var(--night);
+}
+.sky::after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    var(--sky),
+    color-mix(in srgb, var(--sky) 84%, transparent) 32%,
+    transparent 64%
+  );
+  opacity: calc(0.9 - 1.8 * abs(var(--night) - 0.5));
+}
+.landscape {
+  mask-image:
+    linear-gradient(90deg, #0001 26%, #000 49%),
+    linear-gradient(0deg, #000 17%, transparent 29%);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgb(173 96 139 / calc(0.24 * var(--dusk))) 6%,
+    rgb(255 181 145 / calc(0.33 * var(--dusk))) 51%,
+    rgb(255 152 113 / calc(0.1 * var(--dusk)))
+  );
+}
+.story-controls {
+  position: sticky;
+  top: calc(0.952 * var(--scene-height) - 2.75rem);
+  height: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: clamp(0.65rem, 2vw, 2.5rem);
+  pointer-events: none;
+}
+.story-controls button {
+  pointer-events: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  backdrop-filter: blur(5px);
+}
+.story-controls button + button {
+  margin-left: 0.35rem;
+}
+body:has(.journey) .story-controls button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--foreground);
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .story-controls {
+    top: calc(99svh - 2.75rem);
+    justify-content: space-between;
+  }
+  .story-controls button:last-child {
+    margin-left: auto;
+  }
+}
+.orbit {
+  container-type: inline-size;
+  position: absolute;
+  left: var(--axis);
+  top: 51%;
+  width: min(49%, calc(0.8 * var(--scene-height)));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+}
+.orbit .dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  opacity: var(--dial, 0.64);
+  transform: rotate(calc(var(--time) * 36deg));
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 0 30% 60%;
+  background: radial-gradient(
+    closest-side,
+    #fff7db99,
+    #ffcb6433 56%,
+    transparent
+  );
+  opacity: var(--flare, 0);
+}
+[data-bottle="rose"] .orbit::after {
+  background: radial-gradient(
+    closest-side,
+    #fffbe9dc,
+    #ffbfb84d 32%,
+    transparent 72%
+  );
+}
+[data-bottle="amber"] .orbit::after {
+  background: radial-gradient(
+    closest-side,
+    transparent 45%,
+    #ccc8ff59 63%,
+    transparent
+  );
+}
+.contact {
+  position: absolute;
+  width: 100%;
+  top: 82%;
+  height: 11%;
+  background: radial-gradient(
+    ellipse,
+    #29152ca6,
+    #2e182956 28%,
+    transparent 50%
+  );
+  transform: rotate(-1deg);
+}
+.still,
+.render {
+  position: absolute;
+  inset: 0;
+}
+.still .bottle-still {
+  position: absolute;
+  inset: 0;
+}
+.still .bottle-still:not(:first-child),
+.contact + .contact {
+  transform: scale(0);
+}
+.orbit:has(.render.ready) .still {
+  display: none;
+}
+.render {
+  opacity: 0;
+}
+.render.ready {
+  opacity: 1;
+}
+.orbit :is(.still, .render) {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 13%,
+    black 87%,
+    transparent
+  );
+}
+.moment {
+  position: relative;
+  min-height: var(--scene-height);
+  display: flex;
+  align-items: center;
+  padding: min(8rem, calc(0.2 * var(--scene-height))) clamp(1.25rem, 6%, 8rem);
+  outline: none;
+}
+.moment:focus-visible {
+  outline: none;
+}
+.story-copy {
+  margin-left: 2cqw;
+  width: 47cqw;
+  max-width: 52rem;
+}
+/* Bring the shade in with the text while the sky continues through twilight. */
+#eternal .story-copy {
+  position: relative;
+}
+#eternal .story-copy::before {
+  --feather: 18svh;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--feather)) -13cqw calc(-1 * var(--feather)) -10cqw;
+  background: linear-gradient(90deg, var(--paper) 68%, transparent);
+  mask-image: linear-gradient(
+    transparent,
+    black var(--feather),
+    black calc(100% - var(--feather)),
+    transparent
+  );
+  opacity: calc(88% - 0.6 * var(--twilight, 0%));
+  pointer-events: none;
+}
+.story-copy :is(h1, h2) {
+  font: 500
+    clamp(2.3rem, min(7.6cqw, calc(0.134 * var(--scene-height))), 9rem)/0.94
+    var(--font-display);
+  letter-spacing: -0.04em;
+}
+.story-copy em {
+  color: var(--accent);
+}
+.story-copy p {
+  max-width: min(37ch, 36cqw);
+  font-size: clamp(1rem, 1.25cqw, 1.23rem);
+  line-height: 1.65;
+  margin-block: clamp(1.2rem, 3.1svh, 2.25rem) clamp(1.6rem, 4svh, 2.8rem);
+}
+.story-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.story-links .primary {
+  background: var(--foreground);
+  color: var(--paper);
+  font-size: 0.94rem;
+  min-height: 3.55rem;
+  gap: 1.6rem;
+}
+body:has(.journey) .story-links .primary:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+.story-links a:not(.primary) {
+  font-size: 0.95rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid currentColor;
+}
+.next-moment,
+.day-scale {
+  position: absolute;
+  bottom: 4.8svh;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.next-moment {
+  left: calc(var(--gutter) + 2vw);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  font-size: 0.69rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+}
+:is(#hemera, #eternal) .next-moment::before {
+  content: "";
+  position: absolute;
+  inset: -10svh -20vw;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--paper), transparent);
+  opacity: 0.4;
+  pointer-events: none;
+}
+#discovery .next-moment svg {
+  transform: rotate(180deg);
+}
+.day-scale {
+  left: var(--axis);
+  width: min(24cqw, 22rem);
+  transform: translateX(-50%);
+  height: 2.75rem;
+}
+.day-scale svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.day-scale span {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+}
+.day-scale span::after {
+  content: "";
+  position: absolute;
+  width: 0.5rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  top: 50%;
+  left: calc(var(--time) * 100%);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+@media (max-width: 950px) {
+  .story-links {
+    gap: 1.25rem;
+  }
+  .story-copy {
+    margin-left: 0;
+  }
+  .story-links .primary {
+    padding: 0.7rem 1rem;
+    gap: 1rem;
+  }
+  .next-moment {
+    left: var(--gutter);
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .journey {
+    --axis: 50%;
+  }
+  body:has(.journey) > header {
+    min-height: 4.3rem;
+  }
+  body:has(.journey) .masthead nav {
+    gap: 0;
+  }
+  .moment {
+    align-items: flex-start;
+    padding: clamp(5.8rem, 12.5svh, 8.6rem) var(--gutter) 43svh;
+  }
+  .journey .story-copy {
+    text-align: center;
+    width: 100%;
+  }
+  /* Keep the stream below the copy through both complete transformations. */
+  .journey:has(.panorama[data-mode="full"] .render.ready)
+    #eternal
+    .story-copy::before {
+    display: none;
+  }
+  .panorama[data-mode="full"]:has(.render.ready) .sky::after {
+    --sky: color-mix(
+      in srgb,
+      var(--color-ink) clamp(0%, (var(--chapter) - 1.28) * 1100%, 100%),
+      var(--color-ivory)
+    );
+    background: linear-gradient(
+      var(--sky) 39%,
+      var(--wash) 75%,
+      color-mix(in srgb, var(--sky) 55%, transparent)
+    );
+  }
+  .journey:has(.panorama[data-mode="full"] .render.ready)
+    :is(#eternal, #nox)
+    .story-copy {
+    --remaining: max(0, var(--arrival, 2) - var(--chapter, 0));
+    --entry: clamp(0, (var(--remaining) - 0.5) * 2.45, 0.56);
+    transform: translateY(
+      calc((var(--entry) - min(0.74, var(--remaining))) * var(--scene-height))
+    );
+    &:focus-within {
+      --entry: 0;
+    }
+    &:not(:focus-within) {
+      --edge: calc(max(110%, 40svh) - var(--entry) * var(--scene-height));
+      mask-image: linear-gradient(
+        black calc(var(--edge) - 3svh),
+        transparent var(--edge)
+      );
+      clip-path: inset(-2svh -10vw calc(100% - var(--edge)) -10vw);
+    }
+  }
+  #nox {
+    --arrival: 3;
+  }
+  #eternal .story-copy::before {
+    --feather: 12svh;
+    inset: -12svh calc(-1 * var(--gutter));
+    background: var(--paper);
+  }
+  .story-copy :is(h1, h2) {
+    font-size: clamp(2.65rem, min(13vw, 7.6svh), 5rem);
+  }
+  .story-copy p {
+    margin: 1rem auto 1.25rem;
+    max-width: 36ch;
+    font-size: clamp(0.88rem, 1.9svh, 1.03rem);
+    line-height: 1.5;
+  }
+  .story-links {
+    justify-content: center;
+    gap: 1rem;
+  }
+  .journey .story-links .primary {
+    font-size: 0.82rem;
+    min-height: 2.85rem;
+    padding: 0.5rem 1rem;
+  }
+  .story-links a:not(.primary) {
+    font-size: 0.82rem;
+  }
+  .orbit {
+    top: 70%;
+    margin-top: calc(-1 * var(--lift, 0svh));
+    width: min(93vw, 46svh);
+    opacity: var(--bottle-visibility, 1);
+  }
+  .sky,
+  .sky::before {
+    background-position: 97% bottom;
+    background-size: 185% 84%;
+  }
+  .landscape {
+    mask-image: none;
+  }
+  .sky::after {
+    --wash: color-mix(
+      in srgb,
+      var(--sky) calc(82% * var(--text-wash, 0)),
+      transparent
+    );
+    background: linear-gradient(
+      var(--sky) 26%,
+      var(--wash) 64%,
+      var(--wash) 90%,
+      color-mix(in srgb, var(--sky) 73%, transparent)
+    );
+    opacity: 1;
+  }
+  .day-scale {
+    display: none;
+  }
+  .next-moment {
+    bottom: 1svh;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.64rem;
+    text-shadow: 0 0 4px var(--paper);
+    gap: 0.6rem;
+  }
+  .next-moment:not(:focus) {
+    opacity: var(--hint, 1);
+  }
+  .next-moment svg {
+    height: 1rem;
+  }
+}
+@media (max-width: 740px) and (max-height: 740px) and (orientation: portrait) {
+  .moment {
+    padding-top: 5rem;
+  }
+  .story-copy p {
+    margin: 0.7rem auto;
+  }
+  .orbit {
+    width: min(90vw, 40svh);
+    top: 72%;
+  }
+}
+@media (max-width: 355px) {
+  .moment {
+    padding-top: 5rem;
+  }
+  .story-links {
+    gap: 0.55rem;
+  }
+  .journey .story-links .primary {
+    padding: 0.35rem 0.7rem;
+    gap: 0.55rem;
+  }
+  .story-copy :is(h1, h2) {
+    font-size: 2.38rem;
+  }
+  .story-copy p {
+    font-size: 0.83rem;
+    margin-block: 0.5rem;
+  }
+  .orbit {
+    width: 37svh;
+    top: 72.5%;
+  }
+}
+@container (max-width: 950px) {
+  .day-scale {
+    width: 17cqw;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  body:has(.journey) > header {
+    min-height: 3rem;
+  }
+}
+@media (orientation: landscape) {
+  @container (max-width: 960px) {
+    .story-copy {
+      margin-left: 0;
+      width: 43cqw;
+    }
+    .moment {
+      padding-block: 4.25rem 2rem;
+    }
+    .story-copy :is(h1, h2) {
+      font-size: clamp(2rem, 8cqw, calc(0.13 * var(--scene-height)));
+    }
+    .story-copy p {
+      margin-block: 0.8rem;
+      font-size: 0.85rem;
+      max-width: 43cqw;
+    }
+    .story-links {
+      gap: 0.75rem;
+    }
+    .journey .story-links .primary {
+      min-height: 2.7rem;
+      gap: 0.75rem;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+    }
+    .story-links a:not(.primary) {
+      font-size: 0.84rem;
+    }
+    .next-moment,
+    .day-scale {
+      display: none;
+    }
+  }
+}

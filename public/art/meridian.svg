@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="blush" x2="0.6" y2="1">
+      <stop stop-color="#fff4ca"/>
+      <stop offset=".45" stop-color="#eb969a"/>
+      <stop offset="1" stop-color="#a83450"/>
+    </linearGradient>
+    <path id="petal" fill="url(#blush)" d="M0 0Q-8 -13 2 -18Q11 -20 21 -14Q17 2 0 0Z"/>
+    <path id="star" fill="#fff4dc" d="M0 -12Q0 0 9 0Q0 0 0 12Q0 0 -9 0Q0 0 0 -12"/>
+  </defs>
+  <g fill="none" stroke-width="1.2" opacity=".68">
+    <ellipse cx="200" cy="186" rx="183" ry="89" transform="rotate(-32 200 186)" stroke="#ffe6b6"/>
+    <ellipse cx="200" cy="186" rx="181" ry="96" transform="rotate(25 200 186)" stroke="#ffe2ed"/>
+  </g>
+  <use href="#star" x="339" y="82"/>
+  <use href="#star" x="46" y="131"/>
+  <use href="#star" transform="translate(82 308) scale(.68)"/>
+  <g opacity=".84">
+    <use href="#petal" transform="translate(64 59) rotate(-66) scale(.63)"/>
+    <use href="#petal" transform="translate(83 133) rotate(65)"/>
+    <use href="#petal" transform="translate(13 229) rotate(6) scale(1.33)"/>
+    <use href="#petal" transform="translate(45 353) rotate(40) scale(1.3 .55)"/>
+    <use href="#petal" transform="translate(370 151) rotate(-52) scale(.59)"/>
+    <use href="#petal" transform="translate(333 208) rotate(76) scale(1.28 .78)"/>
+    <use href="#petal" transform="translate(301 331) rotate(-33)"/>
+    <use href="#petal" transform="translate(356 350) rotate(65) scale(1.9 .48)"/>
+  </g>
+</svg>

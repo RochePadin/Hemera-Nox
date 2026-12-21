@@ -1,0 +1,91 @@
+@import "@scalar/api-reference-react/style.css";
+
+body:has(.reference-page) {
+  --scalar-custom-header-height: 3.75rem;
+  --scalar-font: var(--font-sans);
+  padding: 0;
+  background: var(--color-ink);
+}
+body:has(.reference-page) > :is(.masthead, footer),
+main:has(.reference-page) > .poster {
+  display: none;
+}
+body:has(.reference-page) > main {
+  width: 100%;
+  padding: 0;
+  display: block;
+}
+.reference-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  padding-inline: clamp(0.8rem, 3vw, 2rem);
+  height: var(--scalar-custom-header-height);
+  background: var(--color-ink);
+  border-bottom: 1px solid #dcc8a844;
+  color: var(--color-sand);
+  font-size: clamp(0.76rem, 1.6vw, 0.9rem);
+}
+.reference-bar > .brand {
+  margin-right: auto;
+  color: var(--color-ivory);
+}
+.reference-bar summary {
+  cursor: pointer;
+}
+.reference-bar details div {
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  max-height: 75svh;
+  overflow: auto;
+  padding: 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  border: 1px solid #dcc8a844;
+  width: min(24rem, 100% - 2rem);
+  overflow-wrap: anywhere;
+}
+.reference-bar details p + p {
+  margin-top: 0.8rem;
+}
+.reference-bar details :is(code, a) {
+  color: var(--color-sand);
+}
+.reference-page .dark-mode,
+.dark-mode .reference-page {
+  --scalar-color-accent: #dcc8a8;
+  --scalar-background-1: #191b2d;
+  --scalar-background-2: #212336;
+  --scalar-background-3: #2b2e43;
+  --scalar-color-1: #f4efe6;
+  --scalar-color-2: #c4cddd;
+  --scalar-color-3: #aab4c5;
+  --scalar-font: var(--font-sans);
+}
+.reference-page main {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+.reference-page :is(nav, footer) {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.reference-page .scalar-app h1 {
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+}
+body:has(.reference-page) h2 {
+  font: inherit;
+}
+.reference-page .sidebar {
+  --scalar-sidebar-background-1: #161726;
+  --scalar-sidebar-color-1: var(--color-ivory);
+  --scalar-sidebar-color-active: var(--color-sand);
+}
+.reference-page > [role="status"] {
+  padding: 1rem;
+}

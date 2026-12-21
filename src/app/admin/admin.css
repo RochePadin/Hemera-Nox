@@ -1,0 +1,401 @@
+body:has(.admin-shell) {
+  padding-inline: clamp(1rem, 4vw, 5rem);
+}
+body:has(.admin-shell) .masthead a[href="/admin"] {
+  display: none;
+}
+.admin-shell {
+  --rule: 1px solid #dcc8a842;
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 3vw, 3.5rem);
+  padding-block: 1rem;
+}
+.admin-shell > nav {
+  position: sticky;
+  top: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.admin-shell > nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+}
+.admin-shell > nav svg {
+  color: var(--color-sand);
+}
+.admin-shell > nav [aria-current] {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.admin-shell > nav [aria-current] svg {
+  color: inherit;
+}
+.admin-shell .catalog {
+  padding-top: 0;
+  font-size: 0.93rem;
+}
+.admin-shell h1 {
+  font-size: 3.2rem;
+  margin: 0 0 1rem;
+}
+.admin-shell h2 {
+  font-size: 1.8rem;
+}
+.admin-shell .primary {
+  min-height: 2.85rem;
+  padding: 0.65rem 1.1rem;
+}
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(1rem, 3vw, 1.6rem);
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.periods a {
+  padding-block: 0.7rem;
+}
+.sales-dates summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  color: var(--color-sand);
+}
+.sales-dates summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.sales-dates[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.sales-dates input {
+  color-scheme: dark;
+}
+.sales-dates form.filters {
+  margin-block: 0.65rem 1.25rem;
+}
+.admin-shell .metrics {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  background:
+    linear-gradient(90deg, #17192bee, #191b2d9c),
+    url(/art/midnight.webp) center 72% / cover;
+  gap: 1.5rem;
+  padding: 1.8rem 2rem;
+  margin: 1rem 0 1.75rem;
+  border-block: var(--rule);
+}
+.metrics dt {
+  color: var(--color-sand);
+  font-size: 0.9rem;
+}
+.metrics dd {
+  font: 600 2.25rem/1.25 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin-top: 0.45rem;
+}
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+}
+.overview section {
+  min-width: 0;
+}
+.overview .area-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.65rem;
+}
+.area-link svg {
+  color: var(--color-sand);
+}
+.overview .entry {
+  font-size: 0.89rem;
+}
+.overview .entry > span {
+  font-size: 0.82rem;
+}
+.overview .entry > strong {
+  color: var(--color-sand);
+}
+.admin-shell .entry {
+  padding-block: 1rem;
+}
+.admin-shell .entry h2,
+.admin-shell #edit > h2:first-child {
+  font: 600 1.05rem/1.4 var(--font-sans);
+  margin: 0;
+}
+.admin-shell .entry p {
+  font-size: 0.88rem;
+}
+.admin-shell .filters {
+  gap: 0.75rem;
+}
+.admin-shell .filters label {
+  flex: 1 1 11rem;
+  max-width: 19rem;
+}
+.admin-shell .filters button[aria-label] {
+  padding-inline: 0.85rem;
+}
+.admin-shell .filters a {
+  padding-inline: 0.75rem;
+  color: var(--color-sand);
+}
+.admin-shell .editions {
+  margin-block: 1.4rem;
+  font-size: 0.87rem;
+  padding: 0;
+  letter-spacing: normal;
+  text-transform: capitalize;
+  gap: 0.25rem 1.6rem;
+}
+.desk .editions a {
+  padding-block: 0.85rem;
+}
+.desk .editions a[aria-current] {
+  text-underline-offset: 0.5rem;
+}
+.admin-shell .workbench {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.2fr);
+  gap: 2rem;
+  margin-top: 0;
+}
+.index-panel {
+  position: sticky;
+  top: 1rem;
+  min-width: 0;
+}
+.index-panel h2::first-letter {
+  text-transform: uppercase;
+}
+.index-panel h2 {
+  font-size: 1.55rem;
+}
+.index-panel .records {
+  padding: 0.35rem;
+  max-height: 65vh;
+  overflow: auto;
+  margin: 0.55rem -0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-ink);
+}
+.index-panel .records a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.86rem;
+  padding: 0.9rem 0.65rem;
+  text-decoration: none;
+}
+.index-panel .records small {
+  font-size: 0.78rem;
+  margin: 0;
+  white-space: nowrap;
+}
+.index-panel .records [aria-current],
+.index-panel .records a:hover {
+  background: #dcc8a818;
+  color: var(--color-sand);
+}
+.admin-shell #edit {
+  min-width: 0;
+  background: #191b2d80;
+  padding: 1.5rem;
+  border: var(--rule);
+  scroll-margin-top: 1rem;
+}
+.admin-shell #edit form {
+  margin: 1rem 0 0;
+}
+.admin-shell #edit > section,
+.editor h3 {
+  margin-top: 1rem;
+  border-top: var(--rule);
+  padding-top: 1rem;
+}
+#edit details {
+  font-size: 0.8rem;
+  color: #c3cbd9;
+}
+.editor .actions {
+  gap: 0.5rem;
+}
+.editor .actions select {
+  width: auto;
+}
+.editor .tick {
+  display: flex;
+  align-items: center;
+}
+.editor .tick input[type="checkbox"],
+.admin-shell .paper .actions input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.admin-shell .editor {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.editor > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.editor > :is(.name-field:has(+ .slug-field), .slug-field, fieldset) {
+  grid-column: span 1;
+}
+.editor > .fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.editor .actions button,
+.editor a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-sand);
+}
+.editor .actions button svg {
+  flex-shrink: 0;
+}
+.editor .actions button:not(.primary) {
+  padding: 0.48rem 0.65rem;
+  font-size: 0.82rem;
+  max-width: 100%;
+}
+.admin-shell #edit [role="status"]:not(:empty) {
+  margin-top: 1rem;
+  color: var(--color-sand);
+}
+.editor :is(input, textarea):read-only:not([type="checkbox"]) {
+  color: #b8becb;
+}
+@media (max-width: 1200px) {
+  .admin-shell {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .admin-shell .ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-shell .metrics {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+@media (max-width: 1000px) {
+  main:has(.admin-shell) {
+    padding-block: 0.8rem;
+  }
+  .admin-shell {
+    display: block;
+    padding: 0;
+  }
+  .admin-shell > nav {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    margin-bottom: 1.7rem;
+  }
+  .admin-shell > nav a {
+    justify-content: center;
+    padding-inline: 0.15rem;
+    gap: 0.4rem;
+  }
+}
+@media (max-width: 900px) {
+  .admin-shell .workbench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .index-panel {
+    position: static;
+  }
+  .index-panel .records {
+    max-height: 35vh;
+  }
+}
+@media (max-width: 800px) {
+  .admin-shell > nav {
+    gap: 0.1rem;
+    font-size: 0.76rem;
+  }
+  .admin-shell > nav a {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.65rem 0;
+  }
+}
+@media (max-width: 460px) {
+  .admin-shell > nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .admin-shell h1 {
+    font-size: 2.5rem;
+  }
+  .admin-shell .metrics {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .metrics dd {
+    font-size: 1.58rem;
+  }
+  .metrics dt {
+    font-size: 0.8rem;
+  }
+  .admin-shell .editions {
+    gap: 0 1rem;
+    margin-block: 1rem;
+  }
+  .desk .editions a {
+    padding-block: 0.6rem;
+  }
+  .admin-shell #edit {
+    padding: 1rem;
+  }
+  .editor > .fields,
+  .admin-shell .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-shell .filters label {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+.admin-record {
+  border-top: var(--rule);
+  padding-block: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.admin-record h2 {
+  margin: 0.25rem 0;
+}
+.admin-record .filters {
+  margin-block: 1rem 0;
+}
