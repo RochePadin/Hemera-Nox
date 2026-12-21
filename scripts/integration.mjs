@@ -15,9 +15,11 @@ if (suite === "prebuilt" || suite === "visual") env.E2E_PREBUILT = "1";
 const grouped = suite !== "integration" && !args.length;
 const blobs =
   grouped && suite === "visual" ? mkdtempSync(".local/tmp/visual-") : null;
-if (suite === "visual") {
+const reportDir =
+  suite === "visual" ? mkdtempSync(".local/reports/visual-") : null;
+if (reportDir) {
   env.HN_VISUAL = "1";
-  env.PLAYWRIGHT_HTML_OUTPUT_DIR = mkdtempSync(".local/reports/visual-");
+  env.PLAYWRIGHT_HTML_OUTPUT_DIR = reportDir;
   env.PLAYWRIGHT_HTML_OPEN = "never";
   args.unshift(
     "access.spec.ts",
@@ -75,5 +77,4 @@ for (const [index, group] of groups.entries()) {
   run([...runner, ...args, ...group]);
 }
 if (blobs) run([playwright, "merge-reports", "--reporter=html", blobs]);
-if (suite === "visual")
-  console.log("Visual report", env.PLAYWRIGHT_HTML_OUTPUT_DIR + "/index.html");
+if (reportDir) console.log("Visual report", reportDir + "/index.html");
