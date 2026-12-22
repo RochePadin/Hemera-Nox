@@ -30,7 +30,7 @@
     "@better-auth/drizzle-adapter": "1.7.30",
     "@fontsource-variable/cormorant-garamond": "^5.2.0",
     "@fontsource-variable/dm-sans": "^5.2.0",
-    "@hookform/resolvers": "^5.2.0",
+    "@hookform/resolvers": "^7.0.22",
     "@radix-ui/react-label": "^2.1.21",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
