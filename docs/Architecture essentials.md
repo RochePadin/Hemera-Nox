@@ -10,7 +10,7 @@ Follow the [local workflow](Architecture.md#local-workflow). Edit files directly
 |---|---|
 | Product | English, Philippines, PHP integer centavos, Asia/Manila display and UTC persistence. Signature Hemera Nox plus fictional partner houses. |
 | Scope | Local demo. Basic Finder, single warehouse and simulated checkout in MVP. Phases 7–10 add verified reviews, percentage coupons, [sales reports](API-Documentation.md#sales-reports) and [product recommendations](Architecture.md#phase-10-checks). Phase 11 adds [signature bottles](Architecture.md#phase-11-checks) and optional transitions. |
-| Runtime | One Next.js 16 App Router application on Node 24 LTS, React 19, strict TypeScript, pnpm 12 and native PostgreSQL 19. [Version checks](Architecture.md#technology-and-compatibility) precede installation. |
+| Runtime | One Next.js 16 App Router application on Node 26 LTS, React 19, strict TypeScript, pnpm 12 and native PostgreSQL 19. [Version checks](Architecture.md#technology-and-compatibility) precede installation. |
 | Server | Route Handler → strict Zod DTO → authorized service → Drizzle repository → PostgreSQL. Server Components call authorized read services directly. Transactions belong to services. |
 | API | `/api/v1` for REST, `/api/auth/[...all]` for Better Auth. OpenAPI 3.1 at `/api/v1/openapi.json` and local Scalar at `/docs`. Custom writes require matching Origin and `X-HN-Request: 1`. |
 | Identity | Server-checked database sessions. CUSTOMER owns purchases, ADMIN manages operations. Guest is a cookie-bound cart owner. Public sign-up cannot grant privileges. |
