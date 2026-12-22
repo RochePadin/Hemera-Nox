@@ -53,7 +53,7 @@
     "@playwright/test": "1.66.1",
     "@scalar/openapi-parser": "0.29.37",
     "@tailwindcss/postcss": "4.3.5",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.15.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",
