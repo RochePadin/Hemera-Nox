@@ -15,7 +15,7 @@ The store runs locally with fictional fragrance houses, Philippine peso prices a
 
 ## Run locally on Windows
 
-Use PowerShell on Windows 10 or later (x64) with Git, Node.js 24 LTS, pnpm 12.29.0 and PostgreSQL 19 including its command-line tools. For a nonstandard PostgreSQL installation, set `PG_BIN` to its `bin` directory in the current shell.
+Use PowerShell on Windows 10 or later (x64) with Git, Node.js 26 LTS, pnpm 12.29.0 and PostgreSQL 19 including its command-line tools. To keep another Node version for other projects, use the [project-local Node option](docs/Architecture.md#local-workflow). For a nonstandard PostgreSQL installation, set `PG_BIN` to its `bin` directory in the current shell.
 
 Clone into a writable folder on the D drive and run each command in order. Start every new PowerShell session in the project root with `.\scripts\local.ps1` to keep temporary files and reports under `.local/`.
 

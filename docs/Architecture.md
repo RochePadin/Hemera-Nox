@@ -49,7 +49,7 @@ Selection recorded 2026-12-12. Phase 1 declares the identity and UI dependencies
 
 | Concern | Baseline and rationale |
 |---|---|
-| Runtime | [Node.js 24 LTS](https://nodejs.org/en/about/previous-releases) (local 24.22.0), [pnpm 12](https://pnpm.io/installation) (local 12.29.0), TypeScript strict mode. Pin the package manager and commit one pnpm lockfile during setup. |
+| Runtime | [Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.15.1) (local 26.15.1), [pnpm 12](https://pnpm.io/installation) (local 12.29.0), TypeScript strict mode. Keep the Node major aligned across the package engine, `@types/node` and GitHub Actions. |
 | Web | [Next.js 16.5.1](https://registry.npmjs.org/next/latest) App Router with [React 19.3.1](https://registry.npmjs.org/react/latest) and matching React DOM. [Next.js installation](https://nextjs.org/docs/app/getting-started/installation) specifies Node ≥20.9. The selected Next release accepts React 19. |
 | Visual system | Tailwind CSS 4, unstyled Radix UI Primitives, custom React components, local Cormorant Garamond and DM Sans. No shadcn/ui or styled kits. |
 | Scene | [Three.js 0.187.0](https://registry.npmjs.org/three/latest), [React Three Fiber 9](https://r3f.docs.pmnd.rs/getting-started/installation), [Drei 10.7.9](https://github.com/pmndrs/drei/releases). [Fiber 9.8.1](https://github.com/pmndrs/react-three-fiber/blob/v9.8.1/packages/fiber/package.json) accepts React and React DOM ≥19 and <19.4 with Three ≥0.156. [Drei 10.7.9 peers](https://github.com/pmndrs/drei/blob/v10.7.9/package.json) require Fiber 9, React 19 and Three ≥0.159. Prefer WebGL and avoid prerelease renderers. |
@@ -357,6 +357,8 @@ Test both orders of completion for entrance and readiness. Simulate loss at each
 ## Local workflow
 
 Agents edit files directly and run local project commands in the terminal. VS Code and pgAdmin 4 remain optional for review and inspection.
+
+Use Node.js 26 on PATH or put the official [Windows x64 node.exe](https://nodejs.org/dist/v26.15.1/win-x64/node.exe) in `.local/tools/node-v26.15.1-win-x64/` before running the workspace script. The script checks the portable binary against the pinned [release checksum](https://nodejs.org/dist/v26.15.1/SHASUMS256.txt) and selects it for the current PowerShell session and its children. Run `node -v` and `pnpm.cmd exec node -v` from that shell to confirm both use version 26. Use a separate shell for projects that need a different Node version.
 
 1. Work from the project root, currently `D:\Hemera_Nox`. Run [`.\scripts\local.ps1`](../scripts/local.ps1) in each new PowerShell session before using pnpm or opening a browser for testing. Use the existing pnpm installation and lockfile. On Windows use `pnpm.cmd` if PowerShell restricts script execution.
 2. Run `pnpm db:local` to start or reuse the project database. If using [pgAdmin 4](https://www.pgadmin.org/docs/pgadmin4/latest/server_dialog.html), register `127.0.0.1:55432` with maintenance database `hemera_nox`, username `hn_runtime` and the password from `DATABASE_URL`. Keep connection details private.
